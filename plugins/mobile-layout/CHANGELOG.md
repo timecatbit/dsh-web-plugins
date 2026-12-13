@@ -12,7 +12,7 @@ DSH Pocket UI 的重要改动都记在这里。格式参照 [Keep a Changelog](h
 
 - DSH 0.3.0 上模型输出时，打开的模型菜单和上下文弹窗又会跟着输出往上漂（iPhone 上会漂出屏幕）。新版 DSH 把这两个弹窗放进了一层容器，Pocket UI 之前找不到它们，现在能找到并固定住。
 
-## [0.2.1] - 2026-11-22
+## 0.2.1 - 2026-11-22
 
 ### 修复
 
@@ -125,6 +125,5 @@ DSH Pocket UI 的重要改动都记在这里。格式参照 [Keep a Changelog](h
 
 [未发布]: https://github.com/timecatbit/dsh-pocket-ui/compare/v0.2.2...HEAD
 [0.2.2]: https://github.com/timecatbit/dsh-pocket-ui/releases/tag/v0.2.2
-[0.2.1]: https://github.com/timecatbit/dsh-pocket-ui/releases/tag/v0.2.1
 [0.2.0]: https://github.com/timecatbit/dsh-pocket-ui/releases/tag/v0.2.0
 [0.1.26]: https://github.com/timecatbit/dsh-pocket-ui/releases/tag/v0.1.26

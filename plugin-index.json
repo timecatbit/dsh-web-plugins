@@ -91,18 +91,6 @@
           }
         },
         {
-          "publishTimestamp": 1795357174,
-          "version": "0.2.1",
-          "source": {
-            "type": "git",
-            "url": "https://github.com/timecatbit/dsh-pocket-ui",
-            "commit": "cdc5a0e1350feaf8fa9dcd03436d04b5579d34d3"
-          },
-          "engines": {
-            "dsh": ">=0.2.1-rc.5"
-          }
-        },
-        {
           "publishTimestamp": 1794797966,
           "version": "0.2.0",
           "source": {

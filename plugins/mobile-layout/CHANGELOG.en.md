@@ -12,7 +12,7 @@ All notable changes to DSH Pocket UI are listed here. The format follows [Keep a
 
 - On DSH 0.3.0, an open model menu or context popup drifted upward again while the model was answering (off the screen on an iPhone). The new DSH puts these two popups inside a wrapper, so Pocket UI could not find them; it now finds and pins them.
 
-## [0.2.1] - 2026-11-22
+## 0.2.1 - 2026-11-22
 
 ### Fixed
 
@@ -125,6 +125,5 @@ All notable changes to DSH Pocket UI are listed here. The format follows [Keep a
 
 [Unreleased]: https://github.com/timecatbit/dsh-pocket-ui/compare/v0.2.2...HEAD
 [0.2.2]: https://github.com/timecatbit/dsh-pocket-ui/releases/tag/v0.2.2
-[0.2.1]: https://github.com/timecatbit/dsh-pocket-ui/releases/tag/v0.2.1
 [0.2.0]: https://github.com/timecatbit/dsh-pocket-ui/releases/tag/v0.2.0
 [0.1.26]: https://github.com/timecatbit/dsh-pocket-ui/releases/tag/v0.1.26

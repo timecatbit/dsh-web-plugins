@@ -41,6 +41,12 @@
           "en": "Tested on DSH 0.2.3-alpha.2",
           "zh": "已测 DSH 0.2.3-alpha.2"
         }
+      },
+      "tested-dsh-0.3.0-rc.1": {
+        "title": {
+          "en": "Tested on DSH 0.3.0-rc.1",
+          "zh": "已测 DSH 0.3.0-rc.1"
+        }
       }
     }
   },
@@ -67,10 +73,23 @@
           "tested-dsh-0.2.2-rc.2",
           "tested-dsh-0.2.2-rc.3",
           "tested-dsh-0.2.2-rc.5",
-          "tested-dsh-0.2.3-alpha.2"
+          "tested-dsh-0.2.3-alpha.2",
+          "tested-dsh-0.3.0-rc.1"
         ]
       },
       "versions": [
+        {
+          "publishTimestamp": 1797149088,
+          "version": "0.2.2",
+          "source": {
+            "type": "git",
+            "url": "https://github.com/timecatbit/dsh-pocket-ui",
+            "commit": "46541f9be68a1bf8fbf3e759b181c0ae35d6f466"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5"
+          }
+        },
         {
           "publishTimestamp": 1795357174,
           "version": "0.2.1",
@@ -119,7 +138,8 @@
           "tested-dsh-0.2.2-rc.2",
           "tested-dsh-0.2.2-rc.3",
           "tested-dsh-0.2.2-rc.5",
-          "tested-dsh-0.2.3-alpha.2"
+          "tested-dsh-0.2.3-alpha.2",
+          "tested-dsh-0.3.0-rc.1"
         ]
       },
       "versions": [
@@ -171,7 +191,8 @@
           "tested-dsh-0.2.2-rc.2",
           "tested-dsh-0.2.2-rc.3",
           "tested-dsh-0.2.2-rc.5",
-          "tested-dsh-0.2.3-alpha.2"
+          "tested-dsh-0.2.3-alpha.2",
+          "tested-dsh-0.3.0-rc.1"
         ]
       },
       "versions": [

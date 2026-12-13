@@ -120,7 +120,9 @@ function installPhonePopupPin(media) {
   }
 
   function popupFor(name) {
-    for (const el of document.body.children) {
+    // Popups are portaled to <body>; since DSH 0.3.0 some (the model menu,
+    // the context reading) sit one level down, inside a portal wrapper there.
+    for (const el of document.body.querySelectorAll(":scope > *, :scope > * > *")) {
       if (el instanceof HTMLElement && getComputedStyle(el).positionAnchor === name) return el;
     }
     return null;

@@ -28,7 +28,7 @@ DeepSeek Harness（DSH）的**源码与更新索引仓库**。三个插件可单
 
 | 环境 | 已测试的 DSH 版本 |
 | --- | --- |
-| 独立 Web 版（`dsh web`） | `0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.2`、`0.2.2-rc.3`、`0.2.2-rc.5`、`0.2.3-alpha.2` |
+| 独立 Web 版（`dsh web`） | `0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.2`、`0.2.2-rc.3`、`0.2.2-rc.5`、`0.2.3-alpha.2`、`0.3.0-rc.1` |
 | 官方 macOS 桌面版（Apple Silicon） | `0.2.2-rc.1`（IM Gateway 未测） |
 | 官方 Windows 桌面版 | `0.2.2-rc.5` |
 
@@ -57,7 +57,7 @@ DeepSeek Harness（DSH）的**源码与更新索引仓库**。三个插件可单
 2. 粘贴所需安装包的完整地址，一次装一个：
 
    ```text
-   https://github.com/timecatbit/dsh-pocket-ui/releases/download/v0.2.1/timecatbit-dsh-pocket-ui-0.2.1.tgz
+   https://github.com/timecatbit/dsh-pocket-ui/releases/download/v0.2.2/timecatbit-dsh-pocket-ui-0.2.2.tgz
    https://github.com/timecatbit/dsh-passkey-proxy/releases/download/v0.2.2/timecatbit-dsh-passkey-proxy-0.2.2.tgz
    https://github.com/timecatbit/dsh-im-gateway/releases/download/v0.4.1/timecatbit-dsh-im-gateway-0.4.1.tgz
    ```
@@ -73,7 +73,7 @@ DeepSeek Harness（DSH）的**源码与更新索引仓库**。三个插件可单
 
 ```bash
 # 手机布局
-dsh plugin --profile web add "$PWD/timecatbit-dsh-pocket-ui-0.2.1.tgz"
+dsh plugin --profile web add "$PWD/timecatbit-dsh-pocket-ui-0.2.2.tgz"
 
 # Passkey 代理
 dsh plugin --profile web add "$PWD/timecatbit-dsh-passkey-proxy-0.2.2.tgz"

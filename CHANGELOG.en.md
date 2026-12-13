@@ -6,6 +6,12 @@ Combined releases of DSH Web Plugins: which plugin versions each one bundles, an
 
 ## [Unreleased]
 
+## [1.5.4] - 2026-12-13
+
+Pocket UI 0.2.2, Passkey Proxy 0.2.2, IM Gateway 0.4.1.
+
+- Works with DSH 0.3.0: Pocket UI pins the model menu and the context popup again while the model answers. All three plugins were tested on DSH 0.3.0-rc.1; Passkey Proxy and IM Gateway need no update.
+
 ## [1.5.3] - 2026-11-25
 
 Pocket UI 0.2.1, Passkey Proxy 0.2.2, IM Gateway 0.4.1.
@@ -81,7 +87,8 @@ Pocket UI 0.1.16 to 0.1.18 and Passkey Proxy 0.1.9: every DSH release from 0.2.1
 
 Pocket UI 0.1.14 and 0.1.15 with Passkey Proxy 0.1.8: composer status bar and one-surface sidebar.
 
-[Unreleased]: https://github.com/timecatbit/dsh-web-plugins/compare/v1.5.3...HEAD
+[Unreleased]: https://github.com/timecatbit/dsh-web-plugins/compare/v1.5.4...HEAD
+[1.5.4]: https://github.com/timecatbit/dsh-web-plugins/releases/tag/v1.5.4
 [1.5.3]: https://github.com/timecatbit/dsh-web-plugins/releases/tag/v1.5.3
 [1.5.0]: https://github.com/timecatbit/dsh-web-plugins/releases/tag/v1.5.0
 [1.4.22]: https://github.com/timecatbit/dsh-web-plugins/releases/tag/v1.4.22

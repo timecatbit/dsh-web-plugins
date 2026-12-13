@@ -6,6 +6,12 @@ DSH Web Plugins 合集版本：每个合集打包了哪些插件版本，以及�
 
 ## [未发布]
 
+## [1.5.4] - 2026-12-13
+
+Pocket UI 0.2.2、Passkey Proxy 0.2.2、IM Gateway 0.4.1。
+
+- 适配 DSH 0.3.0：Pocket UI 在模型输出时重新固定住模型菜单和上下文弹窗。三个插件在 DSH 0.3.0-rc.1 上测过，Passkey Proxy 和 IM Gateway 不用更新。
+
 ## [1.5.3] - 2026-11-25
 
 Pocket UI 0.2.1、Passkey Proxy 0.2.2、IM Gateway 0.4.1。
@@ -81,7 +87,8 @@ Pocket UI 0.1.16 至 0.1.18 和 Passkey Proxy 0.1.9：支持 DSH 0.2.1-rc.5 之�
 
 Pocket UI 0.1.14、0.1.15 和 Passkey Proxy 0.1.8：输入框下方的状态栏，侧栏与页面统一底色。
 
-[未发布]: https://github.com/timecatbit/dsh-web-plugins/compare/v1.5.3...HEAD
+[未发布]: https://github.com/timecatbit/dsh-web-plugins/compare/v1.5.4...HEAD
+[1.5.4]: https://github.com/timecatbit/dsh-web-plugins/releases/tag/v1.5.4
 [1.5.3]: https://github.com/timecatbit/dsh-web-plugins/releases/tag/v1.5.3
 [1.5.0]: https://github.com/timecatbit/dsh-web-plugins/releases/tag/v1.5.0
 [1.4.22]: https://github.com/timecatbit/dsh-web-plugins/releases/tag/v1.4.22

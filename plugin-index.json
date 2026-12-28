@@ -47,6 +47,12 @@
           "en": "Tested on DSH 0.3.0-rc.1",
           "zh": "已测 DSH 0.3.0-rc.1"
         }
+      },
+      "tested-dsh-0.4.0-rc.1": {
+        "title": {
+          "en": "Tested on DSH 0.4.0-rc.1",
+          "zh": "已测 DSH 0.4.0-rc.1"
+        }
       }
     }
   },
@@ -74,10 +80,23 @@
           "tested-dsh-0.2.2-rc.3",
           "tested-dsh-0.2.2-rc.5",
           "tested-dsh-0.2.3-alpha.2",
-          "tested-dsh-0.3.0-rc.1"
+          "tested-dsh-0.3.0-rc.1",
+          "tested-dsh-0.4.0-rc.1"
         ]
       },
       "versions": [
+        {
+          "publishTimestamp": 1798443494,
+          "version": "0.2.3",
+          "source": {
+            "type": "git",
+            "url": "https://github.com/timecatbit/dsh-pocket-ui",
+            "commit": "9faf79a4a1c6ea65a15cad706d1bebc34c899639"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5"
+          }
+        },
         {
           "publishTimestamp": 1797149088,
           "version": "0.2.2",
@@ -127,10 +146,23 @@
           "tested-dsh-0.2.2-rc.3",
           "tested-dsh-0.2.2-rc.5",
           "tested-dsh-0.2.3-alpha.2",
-          "tested-dsh-0.3.0-rc.1"
+          "tested-dsh-0.3.0-rc.1",
+          "tested-dsh-0.4.0-rc.1"
         ]
       },
       "versions": [
+        {
+          "publishTimestamp": 1798443494,
+          "version": "0.2.3",
+          "source": {
+            "type": "git",
+            "url": "https://github.com/timecatbit/dsh-passkey-proxy",
+            "commit": "4d1946426e700587ed964974651fd09afac98661"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5"
+          }
+        },
         {
           "publishTimestamp": 1795595147,
           "version": "0.2.2",
@@ -180,10 +212,23 @@
           "tested-dsh-0.2.2-rc.3",
           "tested-dsh-0.2.2-rc.5",
           "tested-dsh-0.2.3-alpha.2",
-          "tested-dsh-0.3.0-rc.1"
+          "tested-dsh-0.3.0-rc.1",
+          "tested-dsh-0.4.0-rc.1"
         ]
       },
       "versions": [
+        {
+          "publishTimestamp": 1798443494,
+          "version": "0.4.2",
+          "source": {
+            "type": "git",
+            "url": "https://github.com/timecatbit/dsh-im-gateway",
+            "commit": "c96d3f1a42ce24be869faf8c789eb909fb773f16"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5"
+          }
+        },
         {
           "publishTimestamp": 1795571693,
           "version": "0.4.1",

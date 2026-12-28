@@ -4,14 +4,12 @@ import zlib from 'node:zlib'
 import type { AddressInfo } from 'node:net'
 import WebSocket, { WebSocketServer } from 'ws'
 import { startLanProxy, type LanProxyHandle } from '../src/proxy.ts'
-import { RANDOM_UUID_POLYFILL } from '../src/polyfill.ts'
 
 const USER = 'admin'
 const PASS = 's3cret'
 const UPSTREAM_HTML =
   '<!doctype html><html><head><title>up</title></head><body>UPSTREAM_MARKER</body></html>'
-const CONNECTION_NEEDLE =
-  'isLoopback: transport?.ownsHost === true || pageLocation === void 0 || isLoopbackHostname(pageLocation.hostname),'
+const UPSTREAM_JS = 'const a=1;isLoopback:isLoopbackHostname(pageLocation.hostname),b=2;'
 
 const basic = (username = USER, password = PASS): string =>
   `Basic ${Buffer.from(`${username}:${password}`).toString('base64')}`
@@ -74,25 +72,15 @@ beforeEach(async () => {
       return
     }
     if (pathname === '/plugins/x/client.js') {
-      // Served in two chunks to prove the JS patch buffers across chunks.
-      const code = `const a=1;${CONNECTION_NEEDLE}\nconst b=2;`
-      res.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8' })
-      res.write(code.slice(0, 20))
-      res.end(code.slice(20))
-      return
-    }
-    if (pathname === '/plugins/x/client.js.zipped') {
-      // Compressed JS: the loopback-trust patch must still apply after
-      // decompressing by Content-Encoding.
-      const code = `const a=1;${CONNECTION_NEEDLE}\nconst b=2;`
-      res.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8', 'content-encoding': 'gzip' })
-      res.end(zlib.gzipSync(code))
+      const body = zlib.gzipSync(UPSTREAM_JS)
+      res.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8', 'content-encoding': 'gzip', 'content-length': body.length })
+      res.end(body)
       return
     }
     if (pathname === '/zipped') {
-      // Compressed HTML: the randomUUID polyfill must still be injected.
-      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-encoding': 'gzip' })
-      res.end(zlib.gzipSync(UPSTREAM_HTML))
+      const body = zlib.gzipSync(UPSTREAM_HTML)
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-encoding': 'gzip', 'content-length': body.length })
+      res.end(body)
       return
     }
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
@@ -147,8 +135,7 @@ describe('auth gate (native Basic Auth)', () => {
     expect(res.status).toBe(200)
     const html = await res.text()
     expect(html).toContain('UPSTREAM_MARKER')
-    expect(html).toContain(RANDOM_UUID_POLYFILL)
-    expect(html.indexOf(RANDOM_UUID_POLYFILL)).toBeLessThan(html.indexOf('<title'))
+    expect(html).toBe(UPSTREAM_HTML)
   })
 
   it('rejects a wrong Basic header', async () => {
@@ -219,63 +206,15 @@ describe('content handling', () => {
     expect((await fetch(`${base()}/home-screenx/a.png`, { redirect: 'manual' })).status).toBe(401)
   })
 
-  it('does not inject the polyfill into non-HTML responses', async () => {
-    const res = await fetch(`${base()}/favicon.svg`, { headers: { authorization: basic() } })
-    expect(res.status).toBe(200)
-    expect(res.headers.get('content-type')).toContain('image/svg+xml')
-    expect(await res.text()).not.toContain('randomUUID')
-  })
-
-  it('rewrites served JavaScript to host-trust while Basic Auth enforces', async () => {
-    const res = await fetch(`${base()}/plugins/x/client.js`, { headers: { authorization: basic() } })
-    expect(res.status).toBe(200)
-    expect(res.headers.get('content-type')).toContain('text/javascript')
-    const code = await res.text()
-    expect(code).not.toContain('isLoopbackHostname')
-    expect(code).toContain('isLoopback: true,')
-    // The rewritten body must stay valid around the patch point.
-    expect(code).toBe('const a=1;isLoopback: true,\nconst b=2;')
-  })
-
-  it('injects the HTML polyfill into gzip-compressed HTML', async () => {
-    const res = await rawGet('/zipped', { authorization: basic() })
-    expect(res.status).toBe(200)
-    // Still served gzip-compressed on the wire after the recompress pass.
-    expect(res.headers['content-encoding']).toBe('gzip')
-    const html = zlib.gunzipSync(res.body).toString('utf8')
-    expect(html).toContain('UPSTREAM_MARKER')
-    expect(html).toContain(RANDOM_UUID_POLYFILL)
-  })
-
-  it('applies the JavaScript loopback-trust patch to gzip-compressed scripts', async () => {
-    const res = await rawGet('/plugins/x/client.js.zipped', { authorization: basic() })
-    expect(res.status).toBe(200)
-    expect(res.headers['content-encoding']).toBe('gzip')
-    const code = zlib.gunzipSync(res.body).toString('utf8')
-    expect(code).toContain('isLoopback: true,')
-    expect(code).not.toContain(CONNECTION_NEEDLE)
-    expect(code).toBe('const a=1;isLoopback: true,\nconst b=2;')
-  })
-
-  it('applies the same JavaScript patch with password login off', async () => {
-    // The compatibility fixes are unconditional: with credentials empty the
-    // surface is open either way, and withholding only this alignment would
-    // leave settings degraded while every other RPC stayed reachable.
-    const openProxy = startLanProxy({
-      listenHost: '127.0.0.1',
-      listenPort: 0,
-      upstreamHost: '127.0.0.1',
-      upstreamPort: world.upstreamPort,
-      username: '',
-      password: '',
-    })
-    cleanup.splice(0, 0, () => openProxy.close())
-    const port = await openProxy.ready
-    const res = await fetch(`http://127.0.0.1:${port}/plugins/x/client.js`)
-    expect(res.status).toBe(200)
-    const code = await res.text()
-    expect(code).not.toContain(CONNECTION_NEEDLE)
-    expect(code).toBe('const a=1;isLoopback: true,\nconst b=2;')
+  it('passes pages and scripts through byte for byte, compression and length included', async () => {
+    // DSH's client handles remote and plain-HTTP pages itself; nothing here may rewrite its bodies.
+    for (const [path, body] of [['/zipped', UPSTREAM_HTML], ['/plugins/x/client.js', UPSTREAM_JS]] as const) {
+      const res = await rawGet(path, { authorization: basic() })
+      expect(res.status, path).toBe(200)
+      expect(res.headers['content-encoding'], path).toBe('gzip')
+      expect(res.body.equals(zlib.gzipSync(body)), path).toBe(true)
+      expect(Number(res.headers['content-length']), path).toBe(res.body.length)
+    }
   })
 })
 

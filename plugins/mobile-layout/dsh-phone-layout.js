@@ -128,12 +128,24 @@ function installPhonePopupPin(media) {
     return null;
   }
 
+  // DSH 0.4.0 places the model menu and the context reading with
+  // `position-area`, which WebKit moves along with the trigger, so there the
+  // host's own placement stays. Chromium still shifts such a popup by the
+  // scroll for a frame, and the session readings still use anchor() insets,
+  // which both engines leave behind.
+  const webkit = !!window.CSS?.supports?.("font: -apple-system-body");
+  function hostFollows(popup) {
+    const area = getComputedStyle(popup).positionArea;
+    return webkit && !!area && area !== "none";
+  }
+
   function tick() {
     frame = 0;
     const trigger = media.matches ? document.querySelector('[data-composer-seat] [aria-expanded="true"]') : null;
     const anchor = trigger && anchorOf(trigger);
     const popup = anchor && (pinned?.isConnected && pinned.dataset.dshPhoneAnchor === anchor.name ? pinned : popupFor(anchor.name));
     if (popup !== pinned) release();
+    if (popup && popup !== pinned && hostFollows(popup)) return;
     if (!popup) {
       // The host mounts the popup a frame or two after the trigger expands.
       if (anchor && ++waited < 30) frame = requestAnimationFrame(tick);

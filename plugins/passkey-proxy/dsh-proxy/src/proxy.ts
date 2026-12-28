@@ -6,28 +6,15 @@
  * Pure node — no cordis; the plugin entry in index.ts wires it into the
  * harness lifecycle.
  *
- * Three compatibility fixes make the proxied LAN surface work exactly like
- * loopback access:
+ * Two header fixes make the proxied LAN surface work exactly like loopback
+ * access; page and script bodies pass through untouched:
  * - `changeOrigin` rewrites Host to the upstream loopback authority, so the
  *   DSH `/api` browser-trust fence sees a loopback Host.
  * - The browser's Origin is aligned to the same upstream authority (the fence
  *   requires Origin to equal the Host it sees), which also covers WebSocket
  *   upgrades.
- * - The `crypto.randomUUID` polyfill is injected into every proxied HTML
- *   document, because LAN pages are a non-secure context where randomUUID is
- *   undefined.
  *
- * A fourth fix (dsh 0.1.1+) patches served JavaScript instead of HTML: the
- * client now computes `connection.isLoopback` from `location.hostname` and
- * keeps settings remote-only on non-loopback pages ("settings are unavailable
- * in this browser"). Since the hostname cannot be spoofed, the proxy rewrites
- * the bundle bytes to restore host-trust — unconditionally, like every other
- * compatibility fix here: the Host/Origin rewrite already presents proxied
- * traffic as loopback to the server-side fence, so withholding only the
- * client-side alignment would leave the UI degraded while the wire stayed
- * fully open. The proxy authentication gate protects the upstream surface.
- *
- * A fifth, OPT-IN fix (dsh 0.2.x) covers the launch-token gate DSH added on
+ * An OPT-IN third fix (dsh 0.2.x) covers the launch-token gate DSH added on
  * top of the cookie: a first-time browser has no token, so the index answers
  * `401 dsh web authentication required` and the device is locked out. When the
  * caller supplies the host's launch token, the proxy re-issues any 401 once
@@ -41,9 +28,6 @@ import net, { isIP } from 'node:net'
 import os from 'node:os'
 import httpProxy from 'http-proxy'
 import { Authenticator } from './session.ts'
-import { injectPolyfill, RANDOM_UUID_POLYFILL } from './polyfill.ts'
-import { isJavaScriptContentType, patchClientScript } from './clientpatch.ts'
-import { attachBodyTransform } from './compression.ts'
 import { LaunchTokenAutoLogin } from './tokenretry.ts'
 import { BrowserAuth, LOGIN, type LoginPolicy } from './browser-auth.ts'
 
@@ -214,44 +198,13 @@ export function startLanProxy(options: LanProxyOptions): LanProxyHandle {
     log,
   })
 
-  // Inject the randomUUID polyfill into proxied HTML documents, and rewrite
-  // served JavaScript so the client treats the authenticated proxy as
-  // host-trusted (see clientpatch.ts). The upstream DSH server compresses its
-  // responses (gzip by default), so these plain-text rewrites run through a
-  // compression-aware pipeline that buffers the response, decompresses by its
-  // Content-Encoding, applies the rewrite on the plain text, then recompresses
-  // by the original encoding (see compression.ts). content-length is dropped
-  // because the rewrite changes the body length; the chunked stream then
-  // carries the body.
-  proxy.on('proxyRes', (proxyRes, _req, res) => {
-    const session = sessionCookies.get(_req)
+  // A password or Passkey sign-in rides on the response it authenticated.
+  proxy.on('proxyRes', (proxyRes, req) => {
+    const session = sessionCookies.get(req)
     if (session && proxyRes.statusCode && proxyRes.statusCode < 400) {
       proxyRes.headers['set-cookie'] = [...(proxyRes.headers['set-cookie'] ?? []), session]
       proxyRes.headers['cache-control'] = 'no-store'
     }
-    const contentType = String(proxyRes.headers['content-type'] ?? '')
-    const isHtml = contentType.includes('text/html')
-    const isJs = isJavaScriptContentType(contentType)
-    if (!isHtml && !isJs) return
-
-    attachBodyTransform(res, proxyRes, (plain) => {
-      const text = plain.toString('utf8')
-      // HTML: inject the randomUUID polyfill.
-      if (isHtml) {
-        return Buffer.from(injectPolyfill(text, RANDOM_UUID_POLYFILL))
-      }
-      // JS: rewrite the loopback-trust needles (applied unconditionally
-      // the Host/Origin rewrite already lets the server-side fence treat
-      // proxied traffic as loopback, so withholding only the client-side
-      // alignment would leave the UI degraded). Nothing matched means no
-      // rewrite needed: return null to passthrough without recompressing.
-      const { code, matched } = patchClientScript(text)
-      if (matched.length > 0) {
-        log('info', `loopback-trust patch applied: ${matched.join(', ')}`)
-        return Buffer.from(code)
-      }
-      return null
-    })
   })
 
   const alignOrigin = (req: http.IncomingMessage): void => {

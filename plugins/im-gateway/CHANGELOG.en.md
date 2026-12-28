@@ -6,6 +6,12 @@ All notable changes to DSH IM Gateway are listed here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-28
+
+### Changed
+
+- Works with DSH 0.4.0: following the official upgrade guides, the settings page no longer depends on the `dsh-client-runtime` package that DSH retired. Features are unchanged.
+
 ## [0.4.1] - 2026-11-25
 
 ### Fixed
@@ -45,7 +51,8 @@ First release of this fork of [zhuiyueya/dsh-im-gateway](https://github.com/zhui
 - The WeChat login QR code is drawn locally. The original sent the login link to a third-party image service.
 - Baileys is limited to the patched 6.7 line (GHSA-qvv5-jq5g-4cgg).
 
-[Unreleased]: https://github.com/timecatbit/dsh-im-gateway/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/timecatbit/dsh-im-gateway/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/timecatbit/dsh-im-gateway/releases/tag/v0.4.2
 [0.4.1]: https://github.com/timecatbit/dsh-im-gateway/releases/tag/v0.4.1
 [0.4.0]: https://github.com/timecatbit/dsh-im-gateway/releases/tag/v0.4.0
 [0.3.5]: https://github.com/timecatbit/dsh-im-gateway/releases/tag/v0.3.5

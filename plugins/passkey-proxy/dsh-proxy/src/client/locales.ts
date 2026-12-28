@@ -3,7 +3,7 @@
  * product copy; English mirrors it. The namespace is merged into the shared
  * LocaleNamespaceMap so the section's `t` prop is fully typed.
  */
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 
 /** The `dsh-proxy` locale namespace id. */
 export const NS = 'dsh-proxy'
@@ -87,7 +87,7 @@ export const zh = {
 /** The `dsh-proxy` namespace key union. */
 export type LanProxyKey = keyof typeof zh
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'dsh-proxy': LanProxyKey
   }

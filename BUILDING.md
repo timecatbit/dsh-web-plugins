@@ -45,14 +45,14 @@ python3 scripts/update-plugin-index.py plugin-index.json dist/timecatbit-dsh-im-
 
 1. 把该版本的 DSH 装到临时目录，用一次性的 `DSH_HOME` 和独立端口启动 `dsh web`。先在这个目录的 `dsh-proxy.json` 里写上 `{"listenPort": <空闲端口>}`，免得代理和 3081 上正在运行的实例冲突。
 2. 把三个安装包装进 `web` profile。用窄窗口检查侧栏、设置和输入框正常，宽窗口仍是桌面布局。通过代理端口登录，确认网页加载、WebSocket 连上，「设置 → Passkey Proxy」显示代理在运行，「设置 → Pocket UI → 主屏幕图标」切换后提供的图标跟着变。确认 DSH 日志里没有 `skipping profile bundle`，`gateway.log` 显示 API 已注册、网关已启动，「设置 → IM Gateway」列出了各渠道，微信卡片上点「连接（扫码）」会显示由 `/dsh-im-gateway/api/channels/wechat/login-qr` 提供的二维码，浏览器不请求其他主机。一定要用一次性的 `DSH_HOME`：网关会锁住它，在那里扫码会把这个微信账号登录到测试实例上。
-   再不装任何插件启动一次这个 DSH，逐项检查 Pocket UI 修补的那些宿主问题。以 DSH 自己的修复为准：DSH 已修好的地方，Pocket UI 不能介入。输入框字号、长单词换行、45% 选择器宽度上限和聊天记录回弹是在页面上实测的（`dsh-phone-layout.js` 里的 `dshPhoneHostChecks`），Pocket UI 会自动让开。其余几项还要等 DSH 修复：模型输出时跳动的弹窗（`installPhonePopupPin`）、点 **+** 后键盘挡住列表（`installPhoneComposerFocus`），以及超出屏幕的设置项。DSH 修好其中一项时，删掉对应的修补，或只在仍需要它的 DSH 版本上生效。
+   再不装任何插件启动一次这个 DSH，逐项检查 Pocket UI 修补的那些宿主问题。以 DSH 自己的修复为准：DSH 已修好的地方，Pocket UI 不能介入。输入框字号、长单词换行、45% 选择器宽度上限和聊天记录回弹是在页面上实测的（`dsh-phone-layout.js` 里的 `dshPhoneHostChecks`），Pocket UI 会自动让开。其余几项还要等 DSH 修复：模型输出时跳动的弹窗（`installPhonePopupPin`；DSH 0.4.0 在 iPhone 上修好了模型菜单和上下文弹窗，Pocket UI 在那里已让开）、点 **+** 后键盘挡住列表（`installPhoneComposerFocus`），以及超出屏幕的设置项。DSH 修好其中一项时，删掉对应的修补，或只在仍需要它的 DSH 版本上生效。
 3. 把该版本加进 `README.md`、`README.en.md` 和三个插件 README 里的已测版本表。插件 README 会打进安装包，所以表格的改动随下一次构建进入发布仓库。
 4. 在「发现」索引里为每个插件记录完整列表。「发现」会把它们显示成插件卡片上的「已测 DSH …」标签：
 
    ```bash
-   python3 scripts/set-tested-dsh.py plugin-index.json @timecatbit/dsh-pocket-ui 0.2.1-rc.5 0.2.2-rc.1 0.2.2-rc.2 0.2.2-rc.3 0.2.2-rc.5 0.2.3-alpha.2 0.3.0-rc.1
-   python3 scripts/set-tested-dsh.py plugin-index.json @timecatbit/dsh-passkey-proxy 0.2.1-rc.5 0.2.2-rc.1 0.2.2-rc.2 0.2.2-rc.3 0.2.2-rc.5 0.2.3-alpha.2 0.3.0-rc.1
-   python3 scripts/set-tested-dsh.py plugin-index.json @timecatbit/dsh-im-gateway 0.2.1-rc.5 0.2.2-rc.1 0.2.2-rc.2 0.2.2-rc.3 0.2.2-rc.5 0.2.3-alpha.2 0.3.0-rc.1
+   python3 scripts/set-tested-dsh.py plugin-index.json @timecatbit/dsh-pocket-ui 0.2.1-rc.5 0.2.2-rc.1 0.2.2-rc.2 0.2.2-rc.3 0.2.2-rc.5 0.2.3-alpha.2 0.3.0-rc.1 0.4.0-rc.1
+   python3 scripts/set-tested-dsh.py plugin-index.json @timecatbit/dsh-passkey-proxy 0.2.1-rc.5 0.2.2-rc.1 0.2.2-rc.2 0.2.2-rc.3 0.2.2-rc.5 0.2.3-alpha.2 0.3.0-rc.1 0.4.0-rc.1
+   python3 scripts/set-tested-dsh.py plugin-index.json @timecatbit/dsh-im-gateway 0.2.1-rc.5 0.2.2-rc.1 0.2.2-rc.2 0.2.2-rc.3 0.2.2-rc.5 0.2.3-alpha.2 0.3.0-rc.1 0.4.0-rc.1
    ```
 
    脚本会替换该插件的已测标签，并删掉没有插件用的标签声明。标签描述的是每个插件的最新版。只需加标签的 DSH 新版不需要重新构建插件。

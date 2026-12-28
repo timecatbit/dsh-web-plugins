@@ -6,6 +6,13 @@ All notable changes to DSH Pocket UI are listed here. The format follows [Keep a
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-28
+
+### Changed
+
+- Works with DSH 0.4.0, which itself stops the model menu and the context popup from drifting on iPhones while the model answers, so Pocket UI leaves them alone there. It still pins these two in Chrome on Android, and the session readings in both browsers.
+- Declares support for React 19, which DSH uses since 0.3.0.
+
 ## [0.2.2] - 2026-12-13
 
 ### Fixed
@@ -123,7 +130,8 @@ All notable changes to DSH Pocket UI are listed here. The format follows [Keep a
 
 - First releases: a phone layout for DSH built on [dsh-ui-mobile](https://github.com/jasondu/dsh-ui-mobile) 0.1.8, with touch drawers, tap-to-focus chat input and a page that follows the iOS keyboard without jumping.
 
-[Unreleased]: https://github.com/timecatbit/dsh-pocket-ui/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/timecatbit/dsh-pocket-ui/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/timecatbit/dsh-pocket-ui/releases/tag/v0.2.3
 [0.2.2]: https://github.com/timecatbit/dsh-pocket-ui/releases/tag/v0.2.2
 [0.2.0]: https://github.com/timecatbit/dsh-pocket-ui/releases/tag/v0.2.0
 [0.1.26]: https://github.com/timecatbit/dsh-pocket-ui/releases/tag/v0.1.26

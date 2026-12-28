@@ -6,6 +6,12 @@ DSH IM Gateway 的重要改动都记在这里。格式参照 [Keep a Changelog](
 
 ## [未发布]
 
+## [0.4.2] - 2026-12-28
+
+### 变更
+
+- 适配 DSH 0.4.0：按官方升级指南，设置页不再依赖 DSH 已停用的 `dsh-client-runtime` 包。功能不变。
+
 ## [0.4.1] - 2026-11-25
 
 ### 修复
@@ -45,7 +51,8 @@ DSH IM Gateway 的重要改动都记在这里。格式参照 [Keep a Changelog](
 - 微信登录二维码在本机生成。原版会把登录链接发给第三方图片服务。
 - Baileys 限定在已修补的 6.7 系列（GHSA-qvv5-jq5g-4cgg）。
 
-[未发布]: https://github.com/timecatbit/dsh-im-gateway/compare/v0.4.1...HEAD
+[未发布]: https://github.com/timecatbit/dsh-im-gateway/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/timecatbit/dsh-im-gateway/releases/tag/v0.4.2
 [0.4.1]: https://github.com/timecatbit/dsh-im-gateway/releases/tag/v0.4.1
 [0.4.0]: https://github.com/timecatbit/dsh-im-gateway/releases/tag/v0.4.0
 [0.3.5]: https://github.com/timecatbit/dsh-im-gateway/releases/tag/v0.3.5

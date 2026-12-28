@@ -55,7 +55,7 @@ export interface Config {
 }
 
 /** Configuration schema; deployment-varying bounds stay tunable from cordis.yml. */
-export const Config = z.object({
+export const Config: z<Partial<Config>, Config> = z.object({
   listenHost: z.string(),
   listenPort: z.natural().max(65535).default(3081),
   upstreamHost: z.string().default('127.0.0.1'),
@@ -130,19 +130,25 @@ function readLaunchToken(ctx: Context): string | undefined {
   } catch {
     // fall through to the newer API
   }
+  // DSH >= 0.2.3-alpha.1: listeners append `{ label, url, open }` entries synchronously.
+  const entries: { url: string }[] = []
   try {
-    // DSH >= 0.2.3-alpha.1: listeners append `{ label, url, open }` entries synchronously.
-    const entries: { url: string }[] = []
     const emitter = ctx as unknown as { emit(thisArg: unknown, name: string, ...args: unknown[]): unknown }
     emitter.emit(ctx.webServer, 'webserver/entry-url', base, entries)
-    for (const entry of entries) {
+  } catch {
+    // Since DSH 0.2.3-alpha.4 emit() runs every listener and only then throws
+    // their errors as one AggregateError, so another plugin's failing listener
+    // must not cost us the token its neighbour already appended.
+  }
+  for (const entry of entries) {
+    try {
       const token = tokenOf(entry.url)
       if (token !== undefined) return token
+    } catch {
+      // not a URL: some other provider's entry
     }
-  } catch {
-    // no provider: auto-login stays off
   }
-  return undefined
+  return undefined // no provider: auto-login stays off
 }
 
 /**

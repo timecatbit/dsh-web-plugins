@@ -10,7 +10,7 @@ import sys
 import tarfile
 
 BASE = "5d6d45192464553bcec75f3e6501d9d20eb87a12b8a56dfb04560fd47f06ca01"
-VERSION = "0.2.2"
+VERSION = "0.2.3"
 PACKAGE = "@timecatbit/dsh-pocket-ui"  # 0.2.0 dropped the upstream name dsh-ui-mobile
 ENTRY = "dsh-pocket-ui"
 HOST_RANGE = ">=0.2.1-rc.5"
@@ -122,6 +122,9 @@ def main(source, target):
     for name, version in pkg["peerDependencies"].items():
         if name.startswith("@deepseek-ai/dsh-") and version == "0.2.1-rc.5":
             pkg["peerDependencies"][name] = HOST_RANGE
+        # DSH provides React: 18 up to 0.2.3-alpha.2, 19 after it.
+        if name in ("react", "react-dom"):
+            pkg["peerDependencies"][name] = "^18.2.0 || ^19.3.1"
     files["package/package.json"] = (json.dumps(pkg, indent=2) + "\n").encode()
     # This derivative only adds a layout bundle; it does not replace host PWA support.
     patch_name = "package/cordis.patch.yml"

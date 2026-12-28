@@ -6,6 +6,20 @@ DSH Passkey Proxy 的重要改动都记在这里。格式参照 [Keep a Changelo
 
 ## [未发布]
 
+## [0.2.3] - 2026-12-28
+
+### 变更
+
+- 适配 DSH 0.4.0，按官方升级指南换用新的客户端接口。
+
+### 修复
+
+- 其他插件提供入口地址时出错，不再连累「认证后自动进入 DSH」。
+
+### 移除
+
+- 代理不再改写 DSH 的网页和脚本，内容原样转发。以前的两处改写（在局域网 HTTP 页面补上 `crypto.randomUUID`、把远程页面当作本机页面），DSH 从 0.2.1-rc.5 起都不再需要。在 DSH 0.2.1-rc.5 上，远程页面的设置里不再有「打开配置文件」按钮，它只会在服务器上打开文件。
+
 ## [0.2.2] - 2026-11-25
 
 ### 修复
@@ -82,7 +96,8 @@ DSH Passkey Proxy 的重要改动都记在这里。格式参照 [Keep a Changelo
 
 - 首次在独立仓库发布，可从 DSH「发现」安装。基于 [smanx/dsh-proxy](https://github.com/smanx/dsh-proxy) 0.1.7，支持账号密码和 HTTPS Passkey 登录。
 
-[未发布]: https://github.com/timecatbit/dsh-passkey-proxy/compare/v0.2.2...HEAD
+[未发布]: https://github.com/timecatbit/dsh-passkey-proxy/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/timecatbit/dsh-passkey-proxy/releases/tag/v0.2.3
 [0.2.2]: https://github.com/timecatbit/dsh-passkey-proxy/releases/tag/v0.2.2
 [0.2.0]: https://github.com/timecatbit/dsh-passkey-proxy/releases/tag/v0.2.0
 [0.1.16]: https://github.com/timecatbit/dsh-passkey-proxy/releases/tag/v0.1.16

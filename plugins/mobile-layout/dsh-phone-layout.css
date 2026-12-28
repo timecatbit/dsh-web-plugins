@@ -327,6 +327,10 @@ html[data-dsh-phone] [data-shortcut-modal="settings"] [data-slot="settings.actio
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* The two rules on [data-slot] children below (this one and the general rows)
+   are for DSH up to 0.2.3-alpha.2. Later hosts put a [data-slot-item] root
+   around each list entry and lay these pages out for phones themselves, so
+   the rules are left not matching there on purpose. */
 /* One inset for every settings page. The host pads this scroller by 24px, or
    16px in narrow windows on newer hosts; sections are width: 100% with
    content-box sizing, so padding them as well pushed their right edge past

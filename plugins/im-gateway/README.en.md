@@ -12,7 +12,7 @@ Use DeepSeek Harness (DSH) from WeChat, Feishu, DingTalk, WeCom, QQ, Telegram, D
 
 | DSH environment | Tested DSH versions |
 | --- | --- |
-| Standalone Web (`dsh web`) | `0.2.1-rc.5`, `0.2.2-rc.1`, `0.2.2-rc.2`, `0.2.2-rc.3`, `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.3.0-rc.1` |
+| Standalone Web (`dsh web`) | `0.2.1-rc.5`, `0.2.2-rc.1`, `0.2.2-rc.2`, `0.2.2-rc.3`, `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.3.0-rc.1`, `0.4.0-rc.1` |
 | Official macOS Desktop | Not tested |
 | Official Windows Desktop | `0.2.2-rc.5` |
 
@@ -31,17 +31,17 @@ From 0.4.0 on the package is `@timecatbit/dsh-im-gateway` (previously `dsh-im-ga
 
 With pnpm 11 or later, DSH first reports that install scripts need your permission (Baileys and protobufjs); click **Allow these scripts and retry**.
 
-**Manual install:** for standalone Web, use the same system account and `DSH_HOME` that run DSH. Download the [0.4.1 package](https://github.com/timecatbit/dsh-im-gateway/releases/download/v0.4.1/timecatbit-dsh-im-gateway-0.4.1.tgz) and run this in its folder:
+**Manual install:** for standalone Web, use the same system account and `DSH_HOME` that run DSH. Download the [0.4.1 package](https://github.com/timecatbit/dsh-im-gateway/releases/download/v0.4.2/timecatbit-dsh-im-gateway-0.4.2.tgz) and run this in its folder:
 
 ```bash
-dsh plugin --profile web add "$PWD/timecatbit-dsh-im-gateway-0.4.1.tgz"
+dsh plugin --profile web add "$PWD/timecatbit-dsh-im-gateway-0.4.2.tgz"
 ```
 
 Replace `web` if you use a custom web profile. Restart that `dsh web` process afterwards.
 
 ## Changes from the original 0.3.3
 
-- **Works on DSH 0.2.x without an exemption.** The plugin declares `engines.dsh: >=0.2.1-rc.5`. DSH moved the agent preset service to `@deepseek-ai/dsh-agent-preset-registry`, and the dependencies follow it; the code was type-checked again against the DSH `0.2.2-rc.5` interfaces.
+- **Works on DSH 0.2.x and later without an exemption.** The plugin declares `engines.dsh: >=0.2.1-rc.5`. DSH moved the agent preset service to `@deepseek-ai/dsh-agent-preset-registry`, and the dependencies follow it; the code was type-checked again against the DSH `0.4.0-rc.1` interfaces.
 - **The WeChat login QR code is drawn locally.** The original handed the login link to the third-party site `api.qrserver.com` to render the image, and scanning that link signs in. The plugin now draws the image itself, and the browser no longer contacts an outside site.
 - **The QR code appears after Connect (scan).** The original stopped refreshing at that point, so the code only showed after reopening Settings.
 - **WeChat reconnects after a DSH restart.** The original did not remember channels connected by scanning on the settings page (WeChat, WhatsApp), so every DSH restart left them disconnected until you clicked Connect again (fixed in 0.3.5).

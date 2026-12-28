@@ -6,6 +6,20 @@ All notable changes to DSH Passkey Proxy are listed here. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-28
+
+### Changed
+
+- Works with DSH 0.4.0 and uses its new client interfaces, following the official upgrade guides.
+
+### Fixed
+
+- An error in another plugin that offers an entry address no longer breaks "enter DSH automatically after sign-in".
+
+### Removed
+
+- The proxy no longer rewrites DSH's pages and scripts; they pass through unchanged. DSH has needed neither of the two rewrites since 0.2.1-rc.5: adding `crypto.randomUUID` on plain-HTTP LAN pages, and treating remote pages as local ones. On DSH 0.2.1-rc.5, remote pages lose the "Open configuration file" button, which only ever opened the file on the server.
+
 ## [0.2.2] - 2026-11-25
 
 ### Fixed
@@ -82,7 +96,8 @@ All notable changes to DSH Passkey Proxy are listed here. The format follows [Ke
 
 - First release in its own repository, installable from DSH Discover. Derived from [smanx/dsh-proxy](https://github.com/smanx/dsh-proxy) 0.1.7, with password and HTTPS Passkey sign-in.
 
-[Unreleased]: https://github.com/timecatbit/dsh-passkey-proxy/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/timecatbit/dsh-passkey-proxy/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/timecatbit/dsh-passkey-proxy/releases/tag/v0.2.3
 [0.2.2]: https://github.com/timecatbit/dsh-passkey-proxy/releases/tag/v0.2.2
 [0.2.0]: https://github.com/timecatbit/dsh-passkey-proxy/releases/tag/v0.2.0
 [0.1.16]: https://github.com/timecatbit/dsh-passkey-proxy/releases/tag/v0.1.16

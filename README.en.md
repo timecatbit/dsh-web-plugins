@@ -28,7 +28,7 @@ This repository provides installation instructions for standalone `dsh web` and 
 
 | Environment | Tested DSH versions |
 | --- | --- |
-| Standalone Web (`dsh web`) | `0.2.1-rc.5`, `0.2.2-rc.1`, `0.2.2-rc.2`, `0.2.2-rc.3`, `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.3.0-rc.1` |
+| Standalone Web (`dsh web`) | `0.2.1-rc.5`, `0.2.2-rc.1`, `0.2.2-rc.2`, `0.2.2-rc.3`, `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.3.0-rc.1`, `0.4.0-rc.1` |
 | Official macOS Desktop (Apple Silicon) | `0.2.2-rc.1` (IM Gateway not tested) |
 | Official Windows Desktop | `0.2.2-rc.5` |
 
@@ -55,9 +55,9 @@ The official desktop app ships its own runtime; for CLI installs, follow the Nod
 2. Paste one release URL at a time:
 
    ```text
-   https://github.com/timecatbit/dsh-pocket-ui/releases/download/v0.2.2/timecatbit-dsh-pocket-ui-0.2.2.tgz
-   https://github.com/timecatbit/dsh-passkey-proxy/releases/download/v0.2.2/timecatbit-dsh-passkey-proxy-0.2.2.tgz
-   https://github.com/timecatbit/dsh-im-gateway/releases/download/v0.4.1/timecatbit-dsh-im-gateway-0.4.1.tgz
+   https://github.com/timecatbit/dsh-pocket-ui/releases/download/v0.2.3/timecatbit-dsh-pocket-ui-0.2.3.tgz
+   https://github.com/timecatbit/dsh-passkey-proxy/releases/download/v0.2.3/timecatbit-dsh-passkey-proxy-0.2.3.tgz
+   https://github.com/timecatbit/dsh-im-gateway/releases/download/v0.4.2/timecatbit-dsh-im-gateway-0.4.2.tgz
    ```
 
 3. You can also download a `.tgz` and enter its absolute path in the same field. Choose **Enable now** after installing. If prompted, fully quit and reopen the app. The npm-installed CLI does not manage the desktop app's `desktop` profile.
@@ -68,9 +68,9 @@ The official desktop app ships its own runtime; for CLI installs, follow the Nod
 Install on the machine running `dsh web`, with the same OS account and `DSH_HOME` (default: `~/.dsh`). If your web process uses a custom profile, replace `web` with its name. From the directory containing the downloaded assets, run the commands you need:
 
 ```bash
-dsh plugin --profile web add "$PWD/timecatbit-dsh-pocket-ui-0.2.2.tgz"
-dsh plugin --profile web add "$PWD/timecatbit-dsh-passkey-proxy-0.2.2.tgz"
-dsh plugin --profile web add "$PWD/timecatbit-dsh-im-gateway-0.4.1.tgz"
+dsh plugin --profile web add "$PWD/timecatbit-dsh-pocket-ui-0.2.3.tgz"
+dsh plugin --profile web add "$PWD/timecatbit-dsh-passkey-proxy-0.2.3.tgz"
+dsh plugin --profile web add "$PWD/timecatbit-dsh-im-gateway-0.4.2.tgz"
 ```
 
 Restart the same `dsh web` process and reopen the page. Refreshing the browser alone will not load newly installed bundles. To roll back, reinstall the previous trusted package into that profile and restart the process. Older proxy builds without the sign-in switches do not enforce Passkey-only mode.

@@ -6,6 +6,13 @@ DSH Pocket UI 的重要改动都记在这里。格式参照 [Keep a Changelog](h
 
 ## [未发布]
 
+## [0.2.3] - 2026-12-28
+
+### 变更
+
+- 适配 DSH 0.4.0：新版 DSH 自己解决了 iPhone 上模型菜单和上下文弹窗跟着输出漂移的问题，Pocket UI 在那里不再插手。安卓 Chrome 上这两个弹窗，以及两种浏览器里的会话读数弹窗，仍由 Pocket UI 固定住。
+- 声明支持 React 19（DSH 0.3.0 起使用）。
+
 ## [0.2.2] - 2026-12-13
 
 ### 修复
@@ -123,7 +130,8 @@ DSH Pocket UI 的重要改动都记在这里。格式参照 [Keep a Changelog](h
 
 - 最初几版：基于 [dsh-ui-mobile](https://github.com/jasondu/dsh-ui-mobile) 0.1.8 的 DSH 手机布局，包括触屏侧栏、点按才聚焦的聊天输入框，以及跟随 iOS 键盘、不跳动的页面。
 
-[未发布]: https://github.com/timecatbit/dsh-pocket-ui/compare/v0.2.2...HEAD
+[未发布]: https://github.com/timecatbit/dsh-pocket-ui/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/timecatbit/dsh-pocket-ui/releases/tag/v0.2.3
 [0.2.2]: https://github.com/timecatbit/dsh-pocket-ui/releases/tag/v0.2.2
 [0.2.0]: https://github.com/timecatbit/dsh-pocket-ui/releases/tag/v0.2.0
 [0.1.26]: https://github.com/timecatbit/dsh-pocket-ui/releases/tag/v0.1.26

@@ -12,7 +12,7 @@
 
 | DSH 环境 | 已测试的 DSH 版本 |
 | --- | --- |
-| 独立 Web 版（`dsh web`） | `0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.2`、`0.2.2-rc.3`、`0.2.2-rc.5`、`0.2.3-alpha.2`、`0.3.0-rc.1` |
+| 独立 Web 版（`dsh web`） | `0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.2`、`0.2.2-rc.3`、`0.2.2-rc.5`、`0.2.3-alpha.2`、`0.3.0-rc.1`、`0.4.0-rc.1` |
 | 官方 macOS 桌面版 | 未测试 |
 | 官方 Windows 桌面版 | `0.2.2-rc.5` |
 
@@ -31,17 +31,17 @@
 
 用 pnpm 11 或更新版本安装时，DSH 会先报「需要允许安装脚本」（Baileys 和 protobufjs），点 **允许这些脚本并重试** 即可。
 
-**手动安装：** 独立 Web 版用运行 DSH 的同一个系统账号和 `DSH_HOME`，下载 [0.4.1 安装包](https://github.com/timecatbit/dsh-im-gateway/releases/download/v0.4.1/timecatbit-dsh-im-gateway-0.4.1.tgz)，在文件所在目录运行：
+**手动安装：** 独立 Web 版用运行 DSH 的同一个系统账号和 `DSH_HOME`，下载 [0.4.1 安装包](https://github.com/timecatbit/dsh-im-gateway/releases/download/v0.4.2/timecatbit-dsh-im-gateway-0.4.2.tgz)，在文件所在目录运行：
 
 ```bash
-dsh plugin --profile web add "$PWD/timecatbit-dsh-im-gateway-0.4.1.tgz"
+dsh plugin --profile web add "$PWD/timecatbit-dsh-im-gateway-0.4.2.tgz"
 ```
 
 使用自定义 Web profile 时替换 `web`。装完重启该 `dsh web` 进程。
 
 ## 和原版 0.3.3 的区别
 
-- **支持 DSH 0.2.x，不再需要豁免。** 插件声明 `engines.dsh: >=0.2.1-rc.5`。DSH 把 agent preset 服务移到了 `@deepseek-ai/dsh-agent-preset-registry`，依赖随之更新；代码按 DSH `0.2.2-rc.5` 的接口重新做过类型检查。
+- **支持 DSH 0.2.x 及之后的版本，不再需要豁免。** 插件声明 `engines.dsh: >=0.2.1-rc.5`。DSH 把 agent preset 服务移到了 `@deepseek-ai/dsh-agent-preset-registry`，依赖随之更新；代码按 DSH `0.4.0-rc.1` 的接口重新做过类型检查。
 - **微信登录二维码在本机生成。** 原版把登录链接交给第三方网站 `api.qrserver.com` 生成图片，而这个链接扫码就能登录。现在由插件自己画成图片，浏览器不再访问外部网站。
 - **点「连接（扫码）」后二维码会自动出现。** 原版此时停止刷新，要重新打开设置页才看得到二维码。
 - **重启 DSH 后微信自动重连。** 原版在设置页扫码连上的渠道（微信、WhatsApp）不会记下来，每次重启 DSH 都要回设置页重新点「连接」（0.3.5 修复）。
